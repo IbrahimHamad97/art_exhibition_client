@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brho's store — Art Exhibition Client
 
-## Getting Started
+A cozy, cute front-end gallery for soft anime-inspired OC illustrations. Built for a friend who draws adorable characters — not a formal museum site, just a warm place to show the work.
 
-First, run the development server:
+## What this is
+
+- **Now:** Frontend-only site with homepage, Gallery (search / filters / pagination), and artwork detail pages
+- **Later:** Real artwork uploads, artist pages, and possibly purchasing / commissions through the site
+- **Stack:** Next.js (App Router), React, TypeScript, Tailwind CSS
+
+Working brand name for now: **Brho's store**.
+
+## Art card model (front-end)
+
+Each piece (`types/artwork.ts`) currently carries:
+
+- `title`, `description`, `price`, `currency`
+- `productTypes` — can be several (A4 print, sticker, pen, …)
+- `categoryTags` — OC, anime, video game, fanart, original
+- `franchiseTags` — specific series / game (e.g. Expedition 33)
+- `previewWash`, `available`, optional `featured`, `createdAt`
+
+Mock catalog lives in `data/artworks.ts` until a backend exists.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) · Gallery at [/gallery](http://localhost:3000/gallery) · details at `/gallery/[urlName]`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Footer social URLs live in `lib/social.ts` (placeholders until real profiles are set).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project docs
 
-## Learn More
+| File | Purpose |
+|------|---------|
+| `STATUS.md` | What’s done, what’s next |
+| `REFERENCES.md` | Local ground rules for how we work (gitignored) |
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start local development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Folder notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — routes (`/`, `/gallery`, `/gallery/[urlName]`)
+- `components/layout/` — Header, Footer, NavLinks, SocialIcons
+- `components/home/` — Homepage sections
+- `components/gallery/` — search, filters, cards, pagination, detail
+- `types/` · `data/` · `lib/gallery/` — art model, mocks, filter helpers
+- `lib/social.ts` — Twitter / Instagram profile links
+- `components/ui/` — Shared UI pieces (buttons, etc.)

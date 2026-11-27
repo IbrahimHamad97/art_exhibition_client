@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brho's store — primary amethyst + palette (plum / berry / coral / butter) */
+  --primary: #8e44ad;
+  --primary-deep: #73368f;
+  --plum: #3a1545;
+  --berry: #9a3a65;
+  --coral: #ff6248;
+  --butter: #ffd75a;
+  --mist: #f3e9fb;
+  --lilac: #e8d4f5;
+  --lavender: #d2b4e8;
+  --background: #faf5fc;
+  --foreground: #3a1545;
+  --muted: #7a5f88;
+  --surface: #ffffffb8;
+  --ink-soft: #3a1545;
+  --ring: #8e44ad66;
+  --hero-glow: radial-gradient(
+    ellipse 85% 70% at 68% 38%,
+    #e8d4f5cc 0%,
+    #8e44ad33 38%,
+    #ffd75a33 68%,
+    transparent 85%
+  );
+  --page-wash: linear-gradient(
+    160deg,
+    #faf5fc 0%,
+    #f3e9fb 42%,
+    #fff6e8 78%,
+    #faf5fc 100%
+  );
+  --dot-pattern: radial-gradient(#8e44ad33 1.2px, transparent 1.2px);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-plum: var(--plum);
+  --color-berry: var(--berry);
+  --color-coral: var(--coral);
+  --color-butter: var(--butter);
+  --color-mist: var(--mist);
+  --color-lilac: var(--lilac);
+  --color-lavender: var(--lavender);
+  --color-ink-soft: var(--ink-soft);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
 }
 
 body {
-  background: var(--background);
+  background: var(--page-wash);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+/* Soft polka atmosphere — notebook doodle vibe */
+.page-atmosphere {
+  background-image: var(--dot-pattern);
+  background-size: 26px 26px;
+}
+
+/* Squishy organic frame for hero art */
+.blob-frame {
+  border-radius: 42% 58% 48% 52% / 52% 42% 58% 48%;
+}
+
+.blob-frame-inner {
+  border-radius: 48% 52% 55% 45% / 45% 55% 48% 52%;
+}
+
+/* Wobbly sticker-ish chip */
+.sticker-chip {
+  border-radius: 999px;
+  transform: rotate(-2deg);
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wiggle-soft {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-soft-float {
+  animation: soft-float 8s ease-in-out infinite;
+}
+
+.animate-soft-float-delayed {
+  animation: soft-float 9.5s ease-in-out infinite;
+  animation-delay: 1.4s;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.75s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.75s ease-out 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.75s ease-out 0.24s both;
+}
+
+.animate-wiggle-soft {
+  animation: wiggle-soft 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-float,
+  .animate-soft-float-delayed,
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2,
+  .animate-wiggle-soft {
+    animation: none;
+  }
 }
