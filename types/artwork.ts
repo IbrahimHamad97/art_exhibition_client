@@ -42,6 +42,8 @@ export type Artwork = {
   available: boolean;
   featured?: boolean;
   createdAt: string;
+  /** Real image URL once uploads exist; null/undefined while using placeholders. */
+  imageUrl?: string | null;
 };
 
 /**

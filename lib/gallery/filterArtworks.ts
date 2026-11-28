@@ -1,6 +1,5 @@
 import { GALLERY_PER_PAGE } from "@/lib/gallery/constants";
 import type {
-  Artwork,
   CategoryTag,
   GalleryQuery,
   ProductType,
@@ -22,6 +21,7 @@ function toList(value: string | string[] | undefined): string[] {
 
 /**
  * Parses URL search params into a typed gallery query with safe defaults.
+ * Filtering itself now happens on the FastAPI /artworks endpoint.
  */
 export function parseGalleryQuery(params: SearchParamsLike): GalleryQuery {
   const q = typeof params.q === "string" ? params.q.trim() : "";
@@ -51,84 +51,4 @@ export function parseGalleryQuery(params: SearchParamsLike): GalleryQuery {
     page,
     perPage: GALLERY_PER_PAGE,
   };
-}
-
-/**
- * Returns true when an artwork matches the active text + chip filters.
- */
-function matchesArtwork(art: Artwork, query: GalleryQuery): boolean {
-  if (!art.available) return false;
-
-  if (query.products.length > 0) {
-    const hasProduct = query.products.some((product) =>
-      art.productTypes.includes(product),
-    );
-    if (!hasProduct) return false;
-  }
-
-  if (query.categories.length > 0) {
-    const hasCategory = query.categories.some((category) =>
-      art.categoryTags.includes(category),
-    );
-    if (!hasCategory) return false;
-  }
-
-  if (query.franchises.length > 0) {
-    const hasFranchise = query.franchises.some((franchise) =>
-      art.franchiseTags.some(
-        (tag) => tag.toLowerCase() === franchise.toLowerCase(),
-      ),
-    );
-    if (!hasFranchise) return false;
-  }
-
-  if (query.q) {
-    const haystack = [
-      art.title,
-      art.description,
-      ...art.categoryTags,
-      ...art.franchiseTags,
-      ...art.productTypes,
-    ]
-      .join(" ")
-      .toLowerCase();
-    if (!haystack.includes(query.q.toLowerCase())) return false;
-  }
-
-  return true;
-}
-
-/**
- * Filters, sorts, and paginates artworks for the gallery screen.
- * Keeps page math in one place so search/filter resets stay consistent later.
- */
-export function filterAndPaginateArtworks(
-  artworks: Artwork[],
-  query: GalleryQuery,
-) {
-  const filtered = artworks
-    .filter((art) => matchesArtwork(art, query))
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    );
-
-  const total = filtered.length;
-  const totalPages = Math.max(1, Math.ceil(total / query.perPage));
-  const page = Math.min(query.page, totalPages);
-  const start = (page - 1) * query.perPage;
-  const items = filtered.slice(start, start + query.perPage);
-
-  return { items, total, page, totalPages, perPage: query.perPage };
-}
-
-/**
- * Collects unique franchise tags from the catalog for the filter UI.
- */
-export function collectFranchiseOptions(artworks: Artwork[]): string[] {
-  const set = new Set<string>();
-  for (const art of artworks) {
-    for (const tag of art.franchiseTags) set.add(tag);
-  }
-  return [...set].sort((a, b) => a.localeCompare(b));
 }

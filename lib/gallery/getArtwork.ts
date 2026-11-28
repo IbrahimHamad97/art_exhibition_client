@@ -1,16 +1,26 @@
-import { artworks } from "@/data/artworks";
+import {
+  fetchAllArtworkUrlNames,
+  fetchArtworkByUrlName,
+} from "@/lib/api/artworks";
 import type { Artwork } from "@/types/artwork";
 
 /**
- * Finds one artwork by the urlName used in its page link.
+ * Loads one artwork by urlName from the FastAPI backend.
  */
-export function getArtworkByUrlName(urlName: string): Artwork | undefined {
-  return artworks.find((art) => art.urlName === urlName);
+export async function getArtworkByUrlName(
+  urlName: string,
+): Promise<Artwork | null> {
+  return fetchArtworkByUrlName(urlName);
 }
 
 /**
- * Returns every artwork urlName so detail pages can be built ahead of time.
+ * Loads every artwork urlName from the API for optional static generation.
+ * Returns an empty list when the API is unreachable so builds can still finish.
  */
-export function getAllArtworkUrlNames(): string[] {
-  return artworks.map((art) => art.urlName);
+export async function getAllArtworkUrlNames(): Promise<string[]> {
+  try {
+    return await fetchAllArtworkUrlNames();
+  } catch {
+    return [];
+  }
 }

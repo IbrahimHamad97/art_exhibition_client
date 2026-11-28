@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ArtworkDetail } from "@/components/gallery/ArtworkDetail";
-import {
-  getAllArtworkUrlNames,
-  getArtworkByUrlName,
-} from "@/lib/gallery/getArtwork";
+import { Suspense } from "react";
+import { ArtworkPageContent } from "@/components/gallery/ArtworkPageContent";
+import { getArtworkByUrlName } from "@/lib/gallery/getArtwork";
 
 type ArtworkPageProps = {
   params: Promise<{ urlName: string }>;
 };
-
-/**
- * Prebuilds a static detail route for every artwork urlName.
- */
-export function generateStaticParams() {
-  return getAllArtworkUrlNames().map((urlName) => ({ urlName }));
-}
 
 /**
  * Builds tab metadata from the artwork title when the urlName exists.
@@ -24,7 +14,7 @@ export async function generateMetadata({
   params,
 }: ArtworkPageProps): Promise<Metadata> {
   const { urlName } = await params;
-  const artwork = getArtworkByUrlName(urlName);
+  const artwork = await getArtworkByUrlName(urlName);
 
   if (!artwork) {
     return { title: "Artwork not found · Brho's store" };
@@ -37,13 +27,30 @@ export async function generateMetadata({
 }
 
 /**
- * Artwork detail route — shows every field for one piece from the catalog.
+ * Artwork detail route shell with a suspended FastAPI-backed body.
  */
-export default async function ArtworkPage({ params }: ArtworkPageProps) {
-  const { urlName } = await params;
-  const artwork = getArtworkByUrlName(urlName);
+export default function ArtworkPage({ params }: ArtworkPageProps) {
+  return (
+    <Suspense fallback={<ArtworkDetailFallback />}>
+      <ArtworkPageContent params={params} />
+    </Suspense>
+  );
+}
 
-  if (!artwork) notFound();
-
-  return <ArtworkDetail artwork={artwork} />;
+/**
+ * Lightweight placeholder while artwork detail data streams in.
+ */
+function ArtworkDetailFallback() {
+  return (
+    <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-12">
+      <div className="h-4 w-40 animate-pulse rounded-full bg-mist" />
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+        <div className="aspect-[4/5] animate-pulse rounded-[2rem] bg-mist/80" />
+        <div className="space-y-4">
+          <div className="h-10 w-2/3 animate-pulse rounded-2xl bg-mist" />
+          <div className="h-24 w-full animate-pulse rounded-2xl bg-mist/70" />
+        </div>
+      </div>
+    </div>
+  );
 }

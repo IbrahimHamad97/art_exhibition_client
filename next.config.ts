@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* Allow HMR when opening the dev server from the LAN network URL. */
+  allowedDevOrigins: ["192.168.18.29"],
   experimental: {
     agentFeedback: true,
   },
