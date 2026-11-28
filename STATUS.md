@@ -29,10 +29,11 @@ Last updated: 2026-11-28
 ### Concrete follow-ups
 - Confirm whether “Brho's store” stays as the final brand name + bio copy
 - Replace footer social URLs with real Twitter / Instagram profiles
-- Add MongoDB Atlas URI when ready for persistence
+- Confirm Atlas IP allowlist / password rotation hygiene for production deploys
 - Replace gradient washes with real illustration images / uploads
 - Accessibility pass (focus states, reduced motion, image alt text)
-- Deploy path: Vercel (client) + Render (API) + Atlas (DB) — skip S3 for now
+- Point Netlify `NEXT_PUBLIC_API_URL` at the Render API once it’s live
+- Frontend live preview: https://cinamonsgallery.netlify.app/
 
 ### Idea suggestions for later
 - **Shop / cart** — pick format (print vs sticker) on the detail page, then a soft cart drawer
