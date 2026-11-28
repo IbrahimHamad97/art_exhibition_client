@@ -22,10 +22,10 @@ export function AboutSnippet() {
             Drawn with soft lines and a whole lot of heart.
           </h2>
           <p className="relative mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Brho's store is a front-end gallery for cute anime-inspired OC art —
+            Brho's store is a cozy gallery for cute anime-inspired OC art —
             warm, casual, and made to feel like flipping through a favorite
-            sketchbook. Prints and commissions may bloom here later; for now,
-            settle in and enjoy the drawings.
+            sketchbook. Browse the pieces, and hop over to commissions when
+            slots are open.
           </p>
         </div>
       </div>

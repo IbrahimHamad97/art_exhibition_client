@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-27
+Last updated: 2026-11-28
 
 ## Done
 
@@ -16,6 +16,9 @@ Last updated: 2026-11-27
 - Footer Twitter / Instagram icons (placeholder profile URLs in `lib/social.ts`)
 - Artwork detail page at `/gallery/[urlName]` listing all art-card fields
 - Prices display in QR; artwork link field renamed from slug → `urlName`
+- FastAPI backend in `art_exhibition_server` with seed/fake catalog, list/get endpoints, optional Mongo
+- Wired Next.js gallery + detail pages to FastAPI via `NEXT_PUBLIC_API_URL`
+- Commissions page with open/closed slots, soft price sheet, request form + API endpoints
 
 ## In progress
 
@@ -26,13 +29,13 @@ Last updated: 2026-11-27
 ### Concrete follow-ups
 - Confirm whether “Brho's store” stays as the final brand name + bio copy
 - Replace footer social URLs with real Twitter / Instagram profiles
-- Replace gradient washes with real illustration images
-- Wire gallery + detail pages to a backend API / CMS
+- Add MongoDB Atlas URI when ready for persistence
+- Replace gradient washes with real illustration images / uploads
 - Accessibility pass (focus states, reduced motion, image alt text)
+- Deploy path: Vercel (client) + Render (API) + Atlas (DB) — skip S3 for now
 
 ### Idea suggestions for later
 - **Shop / cart** — pick format (print vs sticker) on the detail page, then a soft cart drawer
-- **Commissions page** — form for OC requests, status of open/closed slots
 - **Wishlist / favorites** — heart pieces; useful before checkout exists
 - **Artist journal** — short posts about process, WIPs, convention dates
 - **Print care / shipping info** — tiny FAQ so buyers know paper size, packing, etc.
@@ -44,6 +47,8 @@ Last updated: 2026-11-27
 
 ## Notes
 
-- Frontend only for now; no backend yet
+- Backend seed data lives in `art_exhibition_server/app/data/seed_artworks.py` until real uploads
+- Without `MONGODB_URI`, API serves that catalog from memory
+- Client gallery/detail require the API running locally (`localhost:8000`)
 - Purchasing is a future goal — Artwork already includes price + product types
 - Social links are placeholders until real accounts are provided

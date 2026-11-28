@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { NavLinks } from "@/components/layout/NavLinks";
 
 /**
- * Simple in-flow site header — brand + Home/Gallery nav only.
+ * Simple in-flow site header — brand + primary nav.
+ * NavLinks is suspended because usePathname is runtime-only under Cache Components.
  */
 export function Header() {
   return (
@@ -14,8 +16,23 @@ export function Header() {
         >
           Brho's store
         </Link>
-        <NavLinks />
+        <Suspense fallback={<NavLinksFallback />}>
+          <NavLinks />
+        </Suspense>
       </div>
     </header>
+  );
+}
+
+/**
+ * Quiet placeholder matching nav height while the active-path links hydrate.
+ */
+function NavLinksFallback() {
+  return (
+    <div className="flex items-center gap-1" aria-hidden>
+      <span className="h-8 w-14 rounded-full bg-mist/80" />
+      <span className="h-8 w-16 rounded-full bg-mist/80" />
+      <span className="h-8 w-24 rounded-full bg-mist/80" />
+    </div>
   );
 }

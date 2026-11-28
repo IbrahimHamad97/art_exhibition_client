@@ -20,12 +20,20 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-start gap-3 sm:items-end">
-            <Link
-              href="/gallery"
-              className="rounded-full bg-lilac/60 px-3 py-1 text-sm text-muted hover:bg-lilac"
-            >
-              Gallery
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/gallery"
+                className="rounded-full bg-lilac/60 px-3 py-1 text-sm text-muted hover:bg-lilac"
+              >
+                Gallery
+              </Link>
+              <Link
+                href="/commissions"
+                className="rounded-full bg-lilac/60 px-3 py-1 text-sm text-muted hover:bg-lilac"
+              >
+                Commissions
+              </Link>
+            </div>
             <SocialIcons />
           </div>
         </div>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const navLinks = [
   { href: "/", label: "Home", exact: true },
   { href: "/gallery", label: "Gallery", exact: false },
+  { href: "/commissions", label: "Commissions", exact: true },
 ] as const;
 
 /**
@@ -22,7 +23,7 @@ function isNavActive(
 }
 
 /**
- * Primary nav with only Home + Gallery, highlighting the active page.
+ * Primary nav with Home, Gallery, and Commissions, highlighting the active page.
  */
 export function NavLinks() {
   const pathname = usePathname();

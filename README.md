@@ -4,9 +4,9 @@ A cozy, cute front-end gallery for soft anime-inspired OC illustrations. Built f
 
 ## What this is
 
-- **Now:** Frontend-only site with homepage, Gallery (search / filters / pagination), and artwork detail pages
+- **Now:** Frontend site (homepage, Gallery, detail pages, Commissions) + FastAPI backend with seeded catalog + commission requests
 - **Later:** Real artwork uploads, artist pages, and possibly purchasing / commissions through the site
-- **Stack:** Next.js (App Router), React, TypeScript, Tailwind CSS
+- **Stack:** Next.js (App Router), React, TypeScript, Tailwind CSS · FastAPI + optional MongoDB in `../art_exhibition_server`
 
 Working brand name for now: **Brho's store**.
 
@@ -20,16 +20,28 @@ Each piece (`types/artwork.ts`) currently carries:
 - `franchiseTags` — specific series / game (e.g. Expedition 33)
 - `previewWash`, `available`, optional `featured`, `createdAt`
 
-Mock catalog lives in `data/artworks.ts` until a backend exists.
+Catalog data now comes from the FastAPI backend (`../art_exhibition_server`). Seed/fake pieces live there until real uploads exist.
 
 ## Getting started
+
+Start the API first (memory seed, no Mongo required):
+
+```bash
+cd ../art_exhibition_server
+.\.venv\Scripts\activate
+uvicorn app.main:app --reload --port 8000
+```
+
+Then the Next app:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) · Gallery at [/gallery](http://localhost:3000/gallery) · details at `/gallery/[urlName]`.
+Copy `.env.example` → `.env.local` if needed (`NEXT_PUBLIC_API_URL=http://localhost:8000`).
+
+Open [http://localhost:3000](http://localhost:3000) · Gallery at [/gallery](http://localhost:3000/gallery) · Commissions at [/commissions](http://localhost:3000/commissions).
 
 Footer social URLs live in `lib/social.ts` (placeholders until real profiles are set).
 
@@ -51,10 +63,11 @@ Footer social URLs live in `lib/social.ts` (placeholders until real profiles are
 
 ## Folder notes
 
-- `app/` — routes (`/`, `/gallery`, `/gallery/[urlName]`)
+- `app/` — routes (`/`, `/gallery`, `/gallery/[urlName]`, `/commissions`)
 - `components/layout/` — Header, Footer, NavLinks, SocialIcons
 - `components/home/` — Homepage sections
 - `components/gallery/` — search, filters, cards, pagination, detail
-- `types/` · `data/` · `lib/gallery/` — art model, mocks, filter helpers
+- `components/commissions/` — status banner, tiers, request form
+- `types/` · `lib/api/` · `lib/gallery/` · `lib/commissions/` — models, API clients, helpers
 - `lib/social.ts` — Twitter / Instagram profile links
 - `components/ui/` — Shared UI pieces (buttons, etc.)
